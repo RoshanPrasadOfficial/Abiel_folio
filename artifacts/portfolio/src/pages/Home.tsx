@@ -576,12 +576,6 @@ export default function Home() {
               return (
                 <motion.div
                   key={i}
-                  // Scroll-reveal
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.75, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  // Hover — overrides transition locally
                   whileHover={{
                     y: -4,
                     zIndex: 10,
