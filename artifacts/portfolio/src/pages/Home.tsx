@@ -19,7 +19,7 @@ const CONFIG = {
   email:     'abieltmg04@gmail.com',
   location:  'Kolkata, West Bengal, India',
   linkedin:  '',   // ← paste LinkedIn profile URL
-  resumeUrl: '',   // ← paste resume PDF URL
+  resumeUrl: '/resume/Abiel_Tamang_Resume.pdf',  // ← drop PDF into public/resume/ with this exact name
 
   /** Stat strip shown between Career Goals and Contact */
   stats: [
