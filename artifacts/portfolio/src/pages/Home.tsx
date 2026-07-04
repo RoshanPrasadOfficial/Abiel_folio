@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Menu, X, Download, ExternalLink, ChevronDown, ChevronRight,
+  Menu, X, Download, ExternalLink, ChevronDown, ChevronRight, ArrowRight,
   BookOpen, Receipt, Landmark, Search, FileCheck, BarChart3, FileText, Users,
 } from 'lucide-react';
 import profilePhoto from '@assets/WhatsApp_Image_2026-07-02_at_12.09.10_AM_1783173618483.jpeg';
@@ -719,82 +719,128 @@ export default function Home() {
       </div>
 
       {/* ── Contact ────────────────────────────────────────────────────────── */}
-      <section id="contact" className="py-16 md:py-28 bg-[#111]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24">
-            <div>
-              <Reveal>
-                <h2 className="font-serif text-4xl md:text-7xl mb-4 md:mb-6">Get in Touch</h2>
-                <p className="text-[#C4C4C4] text-base md:text-lg mb-8 md:mb-12">
-                  Currently seeking new opportunities and open to discussing how my skills and experience align with your organization's needs.
-                </p>
+      <section id="contact" className="bg-[#0d0d0d] border-b border-white/5">
+
+        {/* CTA block */}
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pt-16 md:pt-24 pb-12 md:pb-16">
+          <Reveal>
+            <p className="text-xs uppercase tracking-[0.35em] text-gray-500 text-center mb-6 md:mb-8">
+              The ball is in your court
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-0">
+              <h2 className="font-sans font-black uppercase text-[clamp(2.6rem,8vw,7rem)] leading-[0.9] tracking-tight text-white">
+                Interested?<br />Let's Talk!
+              </h2>
+              {/* Arrow icon — gold accent to match highlights */}
+              <a
+                href={`mailto:${CONFIG.email}`}
+                aria-label="Send email"
+                className="group shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full border-2 border-[#C9A96E] flex items-center justify-center hover:bg-[#C9A96E] transition-all duration-300 self-start md:self-auto"
+              >
+                <ArrowRight
+                  size={32}
+                  strokeWidth={2}
+                  className="text-[#C9A96E] group-hover:text-black transition-colors duration-300 group-hover:translate-x-1 transition-transform"
+                />
+              </a>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Contact cards row */}
+        <div className="border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-white/10 sm:divide-x sm:divide-white/10">
+
+              {/* Card: Email */}
+              <Reveal delay={0.05}>
+                <a
+                  href={`mailto:${CONFIG.email}`}
+                  className="group flex flex-col justify-between gap-4 px-0 sm:px-6 lg:px-8 py-7 hover:bg-white/[0.03] transition-colors"
+                >
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Contact</p>
+                  <p className="text-sm md:text-base font-light text-white group-hover:text-[#C9A96E] transition-colors flex items-center gap-2 break-all">
+                    {CONFIG.email}
+                    <ArrowRight size={14} className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity -rotate-45" />
+                  </p>
+                </a>
               </Reveal>
+
+              {/* Card: LinkedIn */}
               <Reveal delay={0.1}>
-                <div className="space-y-6 md:space-y-8">
-                  <div className="group">
-                    <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">Email</p>
-                    <a
-                      href={`mailto:${CONFIG.email}`}
-                      className="font-serif text-lg md:text-3xl hover:text-gray-300 transition-colors flex items-center gap-3 break-all"
-                    >
-                      {CONFIG.email}
-                      <ExternalLink size={16} className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                    </a>
+                {CONFIG.linkedin ? (
+                  <a
+                    href={CONFIG.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between gap-4 px-0 sm:px-6 lg:px-8 py-7 hover:bg-white/[0.03] transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">LN</p>
+                      <span className="text-[10px] text-gray-600">01</span>
+                    </div>
+                    <p className="text-sm md:text-base font-light text-white group-hover:text-[#C9A96E] transition-colors flex items-center gap-2">
+                      LinkedIn
+                      <ArrowRight size={14} className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity -rotate-45" />
+                    </p>
+                  </a>
+                ) : (
+                  <div className="flex flex-col justify-between gap-4 px-0 sm:px-6 lg:px-8 py-7">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">LN</p>
+                      <span className="text-[10px] text-gray-600">01</span>
+                    </div>
+                    <p className="text-sm md:text-base font-light text-gray-600 italic">Coming soon</p>
                   </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">Location</p>
-                    <p className="font-serif text-lg md:text-3xl">{CONFIG.location}</p>
+                )}
+              </Reveal>
+
+              {/* Card: Location */}
+              <Reveal delay={0.15}>
+                <div className="flex flex-col justify-between gap-4 px-0 sm:px-6 lg:px-8 py-7">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">LOC</p>
+                    <span className="text-[10px] text-gray-600">02</span>
                   </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">Phone</p>
-                    <p className="font-serif text-lg md:text-3xl text-gray-400 italic">Available on request</p>
-                  </div>
+                  <p className="text-sm md:text-base font-light text-white">{CONFIG.location}</p>
                 </div>
               </Reveal>
-            </div>
 
-            <div>
-              <Reveal delay={0.2} className="bg-black p-6 md:p-12 border border-white/10">
-                <h3 className="font-serif text-xl md:text-2xl mb-6 md:mb-8">Send a Message</h3>
-                <form className="space-y-6 md:space-y-8" onSubmit={e => e.preventDefault()}>
-                  <div>
-                    <label htmlFor="name" className="block text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Name</label>
-                    <input
-                      type="text"
-                      id="name"
-                      className="w-full bg-transparent border-b border-white/20 pb-3 text-white focus:outline-none focus:border-white transition-colors font-light text-sm md:text-base"
-                      placeholder="Your full name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Email</label>
-                    <input
-                      type="email"
-                      id="email"
-                      className="w-full bg-transparent border-b border-white/20 pb-3 text-white focus:outline-none focus:border-white transition-colors font-light text-sm md:text-base"
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Message</label>
-                    <textarea
-                      id="message"
-                      rows={4}
-                      className="w-full bg-transparent border-b border-white/20 pb-3 text-white focus:outline-none focus:border-white transition-colors font-light resize-none text-sm md:text-base"
-                      placeholder="How can we work together?"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full bg-white text-black py-3.5 md:py-4 uppercase tracking-[0.2em] text-xs md:text-sm font-medium hover:bg-gray-200 transition-colors"
+              {/* Card: Resume */}
+              <Reveal delay={0.2}>
+                {CONFIG.resumeUrl ? (
+                  <a
+                    href={CONFIG.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between gap-4 px-0 sm:px-6 lg:px-8 py-7 hover:bg-white/[0.03] transition-colors"
                   >
-                    Send Inquiry
-                  </button>
-                </form>
+                    <div className="flex items-center justify-between">
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">CV</p>
+                      <span className="text-[10px] text-gray-600">03</span>
+                    </div>
+                    <p className="text-sm md:text-base font-light text-white group-hover:text-[#C9A96E] transition-colors flex items-center gap-2">
+                      Download Resume
+                      <ArrowRight size={14} className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity -rotate-45" />
+                    </p>
+                  </a>
+                ) : (
+                  <div className="flex flex-col justify-between gap-4 px-0 sm:px-6 lg:px-8 py-7">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">CV</p>
+                      <span className="text-[10px] text-gray-600">03</span>
+                    </div>
+                    <p className="text-sm md:text-base font-light text-gray-600 italic">Coming soon</p>
+                  </div>
+                )}
               </Reveal>
+
             </div>
           </div>
         </div>
+
       </section>
 
       {/* ── Footer ─────────────────────────────────────────────────────────── */}
