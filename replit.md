@@ -1,6 +1,6 @@
-# [Project name]
+# Abiel Tamang — CA Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page portfolio website for Abiel Tamang, a Chartered Accountancy Final student, showcasing his education, articleship experience, skills, and career goals.
 
 ## Run & Operate
 
