@@ -1,0 +1,37 @@
+Here's a detailed prompt you can paste directly into Replit's AI Agent to implement these improvements:
+
+Prompt for Replit AI Agent:
+
+I want to polish my portfolio site (Abiel Tamang, CA Final Student) to make it feel like a premium, professional, 10/10 finished product. Please make the following improvements without changing the overall dark editorial aesthetic, typography style, or layout structure:
+1. Fix broken/placeholder-looking elements
+
+Find the "Send Inquiry" button in the contact section — it currently has a dashed/dotted border that looks like an unfinished placeholder. Restyle it to match the solid white "Contact Me" and "Download Resume" buttons used elsewhere (same padding, border-radius, hover state).
+Find the small numbered icons (currently showing "0" or placeholder digits) in the "Professional Highlights" grid cards and replace them with proper small line-style SVG icons relevant to each highlight (e.g., a ledger/book icon for accounting, a magnifying glass for audits, a document/receipt icon for tax filing, a stamp/seal icon for compliance).
+
+2. Improve spacing and visual rhythm
+
+Reduce the large empty vertical gap between the "Career Goals" quote section and the "Contact" section. Either tighten the padding/margin or add a subtle divider element (a thin horizontal rule, a small scroll-down indicator, or a one-line stat like "X+ months of articleship experience") to fill that dead space.
+Audit vertical spacing between all major sections (About, Education, Experience, Highlights, Skills, Career Goals, Contact) and make the top/bottom padding consistent across all of them.
+Align the percentage badges (92%, 89%) in the Education section precisely with their adjacent text blocks using flexbox/grid alignment.
+
+3. Increase text contrast for accessibility
+
+Body paragraph text in the "About Me" and "Articleship Experience" sections currently uses a low-contrast gray on black background. Increase the text color contrast to meet WCAG AA standards (contrast ratio ≥ 4.5:1) while keeping the muted, elegant tone — try a lighter gray like #B8B8B8 or #C4C4C4 instead of the current darker gray.
+
+4. Add subtle scroll animations
+
+Add fade-in-up animations (using Intersection Observer or a library like AOS/Framer Motion) to each section as it scrolls into view — section headers, cards, and text blocks should fade and slide up slightly (translateY 20px to 0, opacity 0 to 1) over ~0.6s.
+Add a subtle active-state indicator in the top navigation bar that highlights the current section being viewed as the user scrolls.
+
+5. Add a sticky/persistent CTA
+
+Make the "Download Resume" button sticky in the navbar (or add a floating action button) so it's accessible from anywhere on the page, not just the hero section.
+
+6. SEO and metadata
+
+Add a proper <title> tag ("Abiel Tamang | CA Final Student — Finance & Taxation Portfolio"), a meta description, and Open Graph tags (og:title, og:description, og:image using the hero portrait) so the link looks good when shared on LinkedIn or via email.
+
+7. Mobile responsiveness check
+
+Test and fix the two-column layouts (Education section, Skills section) to ensure they collapse cleanly into single columns on mobile viewports (< 768px) without text overflow or misalignment.
+Optimize the hero image (compress it, use responsive srcset or Next.js Image component if applicable) to reduce load time on mobile.
