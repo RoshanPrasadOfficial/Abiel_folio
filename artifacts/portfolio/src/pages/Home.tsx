@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Menu, X, Download, ExternalLink, ChevronDown, ChevronRight, ArrowRight,
+  Menu, X, Download, ExternalLink, ChevronDown, ChevronRight, ArrowRight, Send,
   BookOpen, Receipt, Landmark, Search, FileCheck, BarChart3, FileText, Users,
 } from 'lucide-react';
 import profilePhoto from '@assets/WhatsApp_Image_2026-07-02_at_12.09.10_AM_1783173618483.jpeg';
@@ -733,18 +733,14 @@ export default function Home() {
               <h2 className="font-sans font-black uppercase text-[clamp(2.6rem,8vw,7rem)] leading-[0.9] tracking-tight text-white">
                 Interested?<br />Let's Talk!
               </h2>
-              {/* Arrow icon — gold accent to match highlights */}
-              <a
-                href={`mailto:${CONFIG.email}`}
-                aria-label="Send email"
-                className="group shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full border-2 border-[#C9A96E] flex items-center justify-center hover:bg-[#C9A96E] transition-all duration-300 self-start md:self-auto"
+              {/* Floating paper plane */}
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                className="shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full border-2 border-[#C9A96E] flex items-center justify-center self-start md:self-auto"
               >
-                <ArrowRight
-                  size={32}
-                  strokeWidth={2}
-                  className="text-[#C9A96E] group-hover:text-black transition-colors duration-300 group-hover:translate-x-1 transition-transform"
-                />
-              </a>
+                <Send size={32} strokeWidth={1.75} className="text-[#C9A96E] -rotate-12" />
+              </motion.div>
             </div>
           </Reveal>
         </div>
