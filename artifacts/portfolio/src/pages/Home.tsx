@@ -555,19 +555,75 @@ export default function Home() {
               Professional Highlights
             </h2>
           </Reveal>
+
+          {/*
+            Grid layout (4-col desktop):
+              Row 1 — [card 0: span-2] [card 1] [card 2]
+              Row 2 — [card 3] [card 4] [card 5] [card 6]
+              Row 3 — [card 7: span-4, full-width]
+            Mobile (2-col): card 0 and card 7 each fill the full row.
+          */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-[1px] bg-white/10">
-            {CONFIG.highlights.map(({ Icon, text }, i) => (
-              <Reveal
-                key={i}
-                delay={i * 0.05}
-                className="bg-black p-5 md:p-8 hover:bg-[#0a0a0a] transition-colors group flex flex-col justify-between h-full min-h-[150px] md:min-h-[200px]"
-              >
-                <Icon size={18} className="text-gray-600 mb-4 md:mb-6 group-hover:text-white transition-colors shrink-0" strokeWidth={1.25} />
-                <p className="text-xs md:text-sm text-gray-400 group-hover:text-[#C4C4C4] transition-colors font-light leading-relaxed">
-                  {text}
-                </p>
-              </Reveal>
-            ))}
+            {CONFIG.highlights.map(({ Icon, text }, i) => {
+              const isFeatured = i === 0; // first card: 2-col span
+              const isWide     = i === 7; // last card: full-width span
+              const colClass   = isFeatured
+                ? 'col-span-2 lg:col-span-2'
+                : isWide
+                ? 'col-span-2 lg:col-span-4'
+                : '';
+
+              return (
+                <motion.div
+                  key={i}
+                  // Scroll-reveal
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.75, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  // Hover — overrides transition locally
+                  whileHover={{
+                    y: -4,
+                    zIndex: 10,
+                    boxShadow: '0 16px 48px rgba(201, 169, 110, 0.10), 0 4px 16px rgba(0,0,0,0.55)',
+                    transition: { duration: 0.3, ease: 'easeOut' },
+                  }}
+                  className={`${colClass} relative bg-black overflow-hidden cursor-default group
+                    ${isFeatured ? 'min-h-[180px] md:min-h-[240px] p-6 md:p-10' : ''}
+                    ${isWide     ? 'min-h-[140px] md:min-h-[160px] p-6 md:p-10' : ''}
+                    ${!isFeatured && !isWide ? 'min-h-[160px] md:min-h-[210px] p-5 md:p-8' : ''}
+                  `}
+                >
+                  {/* Accent top border — slides in from left on hover */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C9A96E] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+
+                  {/* Decorative index number — low-opacity, behind content */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-2 right-3 font-serif leading-none select-none pointer-events-none text-white"
+                    style={{ fontSize: isWide ? '3.5rem' : '5rem', opacity: 0.07 }}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+
+                  {/* Card content */}
+                  <div className={`relative z-10 flex h-full ${isWide ? 'flex-row items-center gap-6' : 'flex-col justify-between'}`}>
+                    <Icon
+                      size={isFeatured ? 32 : 28}
+                      strokeWidth={1.6}
+                      className={`text-gray-600 group-hover:text-[#C9A96E] transition-colors duration-300 shrink-0
+                        ${isWide ? '' : 'mb-4 md:mb-6'}
+                      `}
+                    />
+                    <p className={`text-gray-400 group-hover:text-[#C4C4C4] transition-colors duration-300 font-light leading-relaxed
+                      ${isFeatured ? 'text-sm md:text-base' : 'text-xs md:text-sm'}
+                    `}>
+                      {text}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
