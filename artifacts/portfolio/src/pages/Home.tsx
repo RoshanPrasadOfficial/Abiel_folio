@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Menu, X, Download, ExternalLink, ChevronDown, ChevronRight, ArrowRight, Send,
-  BookOpen, Receipt, Landmark, Search, FileCheck, BarChart3, FileText, Users,
+  Menu, X, Download, ChevronDown, ChevronRight, ArrowRight, Send,
 } from 'lucide-react';
 import profilePhoto from '@assets/WhatsApp_Image_2026-07-02_at_12.09.10_AM_1783173618483.jpeg';
 
@@ -20,14 +19,6 @@ const CONFIG = {
   location:  'Gangtok, Sikkim, India',
   linkedin:  'https://www.linkedin.com/in/abiel-tamang-grow/',
   resumeUrl: '/resume/Abiel_Tamang_Resume.pdf',  // ← drop PDF into public/resume/ with this exact name
-
-  /** Stat strip shown between Career Goals and Contact */
-  stats: [
-    { value: '19+',  label: 'Months of Articleship' },
-    { value: '2',    label: 'CA Firms' },
-    { value: '3',    label: 'Exam Groups Cleared' },
-    { value: '92%',  label: 'Higher Secondary Score' },
-  ],
 
   /** About */
   about: [
@@ -88,7 +79,7 @@ const CONFIG = {
     },
     {
       firm: 'S. Jaykishan',
-      location: 'Kolkata',
+      location: '',
       duration: '10 Months',
       responsibilities: [
         'Bank audits exposure',
@@ -99,23 +90,10 @@ const CONFIG = {
     },
   ],
 
-  /** Professional highlights grid — use any Lucide icon */
-  highlights: [
-    { Icon: BookOpen,  text: 'Articleship in Accounting, Auditing, Taxation & Corporate Compliance' },
-    { Icon: Receipt,   text: 'Hands-on Direct & Indirect Tax (GST) exposure' },
-    { Icon: Landmark,  text: 'Bank Audit experience' },
-    { Icon: Search,    text: 'Statutory Audits & Tax Audits' },
-    { Icon: FileCheck, text: 'ROC Compliances and corporate filings' },
-    { Icon: BarChart3, text: 'Financial Statement preparation and review' },
-    { Icon: FileText,  text: 'GST, TDS, and Income Tax Return filings' },
-    { Icon: Users,     text: 'Real-world client assignments' },
-  ],
-
   /** Skills */
   skills: {
     technical: ['Financial Accounting', 'Auditing', 'GST', 'Income Tax', 'Financial Statement Preparation', 'ROC Compliance'],
     software:  ['Microsoft Office', 'Microsoft Excel', 'Tally Prime', 'Zoho Books', 'QuickBooks', 'Power BI (Basic)'],
-    soft:      ['Analytical Thinking', 'Problem-Solving', 'Attention to Detail', 'Effective Communication', 'Time Management', 'Team Collaboration', 'Adaptability', 'Client Relationship Management', 'Professionalism & Integrity', 'Continuous Learning'],
   },
 
   /** Career goals */
