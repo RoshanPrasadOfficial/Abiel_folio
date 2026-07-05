@@ -754,7 +754,15 @@ export default function Home() {
             © {new Date().getFullYear()} {CONFIG.name.first} {CONFIG.name.last}. All rights reserved.
           </p>
           <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-gray-700 tracking-widest uppercase">
-            Designed &amp; Developed by Roshan Prasad
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://www.linkedin.com/in/roshanr-kumar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors underline underline-offset-2"
+            >
+              Roshan Prasad
+            </a>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
