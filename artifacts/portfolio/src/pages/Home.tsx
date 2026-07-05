@@ -33,9 +33,9 @@ const CONFIG = {
         degree: 'Chartered Accountancy (CA)',
         institution: '',
         levels: [
-          { label: 'Final',  status: 'Currently Pursuing', detail: '' },
-          { label: 'Inter.', status: 'Cleared',             detail: 'Group I: May 2024 | Group II: Sep 2024' },
-          { label: 'Found.', status: 'Cleared',             detail: 'December 2022' },
+          { label: 'Final',        status: 'Currently Pursuing', detail: '' },
+          { label: 'Intermediate', status: 'Cleared',             detail: 'Group I: May 2024 | Group II: Sep 2024' },
+          { label: 'Foundation',   status: 'Cleared',             detail: 'December 2022' },
         ],
       },
       {
