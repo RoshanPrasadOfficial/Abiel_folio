@@ -775,6 +775,23 @@ export default function Home() {
           <p className="text-xs text-gray-600 uppercase tracking-widest">
             © {new Date().getFullYear()} {CONFIG.name.first} {CONFIG.name.last}. All rights reserved.
           </p>
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-gray-700 tracking-widest uppercase">
+            Designed &amp; Developed by Roshan Prasad
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              width="12"
+              height="12"
+              fill="none"
+              stroke="#6b7280"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </p>
         </div>
       </footer>
     </div>
