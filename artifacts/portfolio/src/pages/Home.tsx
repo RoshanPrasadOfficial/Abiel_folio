@@ -92,7 +92,7 @@ const CONFIG = {
 
   /** Skills */
   skills: {
-    technical: ['Financial Accounting', 'Auditing', 'GST', 'Income Tax', 'Financial Statement Preparation', 'ROC Compliance'],
+    technical: ['Financial Accounting', 'Auditing', 'GST', 'Income Tax', 'TDS & TCS', 'Financial Statement Preparation', 'ROC Compliance', 'DSC Making', 'Udyam Registration', 'Darpan Registration', 'Detailed Project Report (DPR)'],
     software:  ['Microsoft Office', 'Microsoft Excel', 'Tally Prime', 'Zoho Books', 'QuickBooks', 'Power BI (Basic)'],
   },
 
@@ -532,7 +532,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-8 space-y-10 md:space-y-14">
               <Reveal delay={0.1}>
-                <h4 className="text-xs md:text-sm uppercase tracking-[0.2em] text-gray-500 mb-4 md:mb-6 border-b border-white/10 pb-3 md:pb-4">Technical Skills</h4>
+                <h4 className="text-xs md:text-sm uppercase tracking-[0.2em] text-gray-500 mb-4 md:mb-6 border-b border-white/10 pb-3 md:pb-4">Expertise</h4>
                 <div className="flex flex-wrap gap-2 md:gap-3">
                   {CONFIG.skills.technical.map(skill => (
                     <span key={skill} className="px-3 md:px-5 py-1.5 md:py-2 border border-white text-xs md:text-sm hover:bg-white hover:text-black transition-colors cursor-default">
