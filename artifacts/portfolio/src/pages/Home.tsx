@@ -17,8 +17,8 @@ const CONFIG = {
   title:     'CA Final Student',
   tagline:   'Aspiring Chartered Accountant · Finance & Taxation Enthusiast',
   email:     'abieltmg04@gmail.com',
-  location:  'Kolkata, West Bengal, India',
-  linkedin:  '',   // ← paste LinkedIn profile URL
+  location:  'Gangtok, Sikkim, India',
+  linkedin:  'https://www.linkedin.com/in/abiel-tamang-grow/',
   resumeUrl: '/resume/Abiel_Tamang_Resume.pdf',  // ← drop PDF into public/resume/ with this exact name
 
   /** Stat strip shown between Career Goals and Contact */
@@ -58,7 +58,7 @@ const CONFIG = {
         degree: 'Higher Secondary',
         institution: 'Commerce | Kendriya Vidyalaya, Gangtok',
         period: 'March 2021 – April 2022',
-        score: '92%',
+        score: '90%',
       },
       {
         degree: 'Secondary Education',
@@ -113,7 +113,7 @@ const CONFIG = {
 
   /** Skills */
   skills: {
-    technical: ['Financial Accounting', 'Auditing', 'Taxation', 'GST', 'Income Tax', 'TDS', 'Financial Statement Preparation', 'ROC Compliance'],
+    technical: ['Financial Accounting', 'Auditing', 'GST', 'Income Tax', 'Financial Statement Preparation', 'ROC Compliance'],
     software:  ['Microsoft Office', 'Microsoft Excel', 'Tally Prime', 'Zoho Books', 'QuickBooks', 'Power BI (Basic)'],
     soft:      ['Analytical Thinking', 'Problem-Solving', 'Attention to Detail', 'Effective Communication', 'Time Management', 'Team Collaboration', 'Adaptability', 'Client Relationship Management', 'Professionalism & Integrity', 'Continuous Learning'],
   },
@@ -157,7 +157,6 @@ const NAV_LINKS = [
   { name: 'About',      id: 'about' },
   { name: 'Education',  id: 'education' },
   { name: 'Experience', id: 'experience' },
-  { name: 'Highlights', id: 'highlights' },
   { name: 'Skills',     id: 'skills' },
   { name: 'Goals',      id: 'goals' },
   { name: 'Contact',    id: 'contact' },
@@ -226,7 +225,7 @@ export default function Home() {
           {/* Logo */}
           <button
             onClick={() => scrollTo('hero')}
-            className="font-serif text-xl font-semibold tracking-wider shrink-0"
+            className="font-serif text-xl font-semibold tracking-wider shrink-0 text-white"
             aria-label="Back to top"
           >
             {CONFIG.initials}
@@ -253,7 +252,7 @@ export default function Home() {
           </div>
 
           {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center shrink-0">
             {/* Sticky Resume button — fades in after scrolling past hero */}
             <motion.div
               animate={{ opacity: pastHero ? 1 : 0 }}
@@ -281,12 +280,6 @@ export default function Home() {
                 </span>
               )}
             </motion.div>
-            <button
-              onClick={() => scrollTo('contact')}
-              className="text-xs uppercase tracking-widest border border-white/30 px-4 py-2 hover:bg-white hover:text-black transition-all"
-            >
-              Inquire
-            </button>
           </div>
 
           {/* Hamburger */}
@@ -546,82 +539,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Highlights ─────────────────────────────────────────────────────── */}
-      <section id="highlights" className="py-16 md:py-28 bg-black border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-          <Reveal>
-            <h2 className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-10 md:mb-16 flex items-center gap-4">
-              <span className="w-8 h-[1px] bg-gray-500" />
-              Professional Highlights
-            </h2>
-          </Reveal>
-
-          {/*
-            Grid layout (4-col desktop):
-              Row 1 — [card 0: span-2] [card 1] [card 2]
-              Row 2 — [card 3] [card 4] [card 5] [card 6]
-              Row 3 — [card 7: span-4, full-width]
-            Mobile (2-col): card 0 and card 7 each fill the full row.
-          */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-[1px] bg-white/10">
-            {CONFIG.highlights.map(({ Icon, text }, i) => {
-              const isFeatured = i === 0; // first card: 2-col span
-              const isWide     = i === 7; // last card: full-width span
-              const colClass   = isFeatured
-                ? 'col-span-2 lg:col-span-2'
-                : isWide
-                ? 'col-span-2 lg:col-span-4'
-                : '';
-
-              return (
-                <motion.div
-                  key={i}
-                  whileHover={{
-                    y: -4,
-                    zIndex: 10,
-                    boxShadow: '0 16px 48px rgba(201, 169, 110, 0.10), 0 4px 16px rgba(0,0,0,0.55)',
-                    transition: { duration: 0.3, ease: 'easeOut' },
-                  }}
-                  className={`${colClass} relative bg-black overflow-hidden cursor-default group
-                    ${isFeatured ? 'min-h-[180px] md:min-h-[240px] p-6 md:p-10' : ''}
-                    ${isWide     ? 'min-h-[140px] md:min-h-[160px] p-6 md:p-10' : ''}
-                    ${!isFeatured && !isWide ? 'min-h-[160px] md:min-h-[210px] p-5 md:p-8' : ''}
-                  `}
-                >
-                  {/* Accent top border — slides in from left on hover */}
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C9A96E] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
-
-                  {/* Decorative index number — low-opacity, behind content */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-2 right-3 font-serif leading-none select-none pointer-events-none text-white"
-                    style={{ fontSize: isWide ? '3.5rem' : '5rem', opacity: 0.07 }}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-
-                  {/* Card content */}
-                  <div className={`relative z-10 flex h-full ${isWide ? 'flex-row items-center gap-6' : 'flex-col justify-between'}`}>
-                    <Icon
-                      size={isFeatured ? 32 : 28}
-                      strokeWidth={1.6}
-                      className={`text-gray-600 group-hover:text-[#C9A96E] transition-colors duration-300 shrink-0
-                        ${isWide ? '' : 'mb-4 md:mb-6'}
-                      `}
-                    />
-                    <p className={`text-gray-400 group-hover:text-[#C4C4C4] transition-colors duration-300 font-light leading-relaxed
-                      ${isFeatured ? 'text-sm md:text-base' : 'text-xs md:text-sm'}
-                    `}>
-                      {text}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* ── Skills ─────────────────────────────────────────────────────────── */}
       <section id="skills" className="py-16 md:py-28 bg-[#0a0a0a] border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
@@ -656,16 +573,6 @@ export default function Home() {
                   ))}
                 </div>
               </Reveal>
-              <Reveal delay={0.3}>
-                <h4 className="text-xs md:text-sm uppercase tracking-[0.2em] text-gray-500 mb-4 md:mb-6 border-b border-white/10 pb-3 md:pb-4">Soft Skills</h4>
-                <div className="flex flex-wrap gap-2 md:gap-3">
-                  {CONFIG.skills.soft.map(skill => (
-                    <span key={skill} className="px-3 md:px-4 py-1.5 bg-[#1a1a1a] text-gray-400 text-[10px] md:text-xs tracking-wide uppercase hover:text-white transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
             </div>
           </div>
         </div>
@@ -675,6 +582,23 @@ export default function Home() {
       <section id="goals" className="py-16 md:py-28 bg-black border-b border-white/5 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.025] hidden md:block">
           <span className="font-serif text-[15rem] leading-none whitespace-nowrap">VISION</span>
+          {/* Orthodox cross */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 60 90"
+            className="inline-block ml-8 align-middle opacity-80"
+            style={{ width: '4rem', height: '6rem', verticalAlign: 'middle' }}
+            fill="white"
+          >
+            {/* Top small bar */}
+            <rect x="22" y="4" width="16" height="5" rx="1" />
+            {/* Main horizontal bar */}
+            <rect x="6" y="22" width="48" height="7" rx="1" />
+            {/* Vertical shaft */}
+            <rect x="26" y="4" width="8" height="75" rx="1" />
+            {/* Angled bottom bar (orthodox slant) — left end higher */}
+            <polygon points="6,68 6,74 30,64 54,74 54,68 30,58" />
+          </svg>
         </div>
         <div className="max-w-3xl mx-auto px-6 md:px-12 relative z-10 text-center">
           <Reveal>
@@ -702,22 +626,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Stats Strip (bridges gap between Goals and Contact) ────────────── */}
-      <div className="bg-[#0a0a0a] border-b border-white/5 py-10 md:py-14">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
-            {CONFIG.stats.map((stat, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <div className="text-center">
-                  <p className="font-serif text-3xl md:text-5xl mb-2">{stat.value}</p>
-                  <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-gray-500">{stat.label}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* ── Contact ────────────────────────────────────────────────────────── */}
       <section id="contact" className="bg-[#0d0d0d] border-b border-white/5">
 
@@ -737,9 +645,9 @@ export default function Home() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full border-2 border-[#C9A96E] flex items-center justify-center self-start md:self-auto"
+                className="shrink-0 w-20 h-20 md:w-28 md:h-28 rounded-full border-2 border-white flex items-center justify-center self-start md:self-auto"
               >
-                <Send size={32} strokeWidth={1.75} className="text-[#C9A96E] -rotate-12" />
+                <Send size={32} strokeWidth={1.75} className="text-white -rotate-12" />
               </motion.div>
             </div>
           </Reveal>
@@ -843,13 +751,21 @@ export default function Home() {
       <footer className="bg-black py-12 border-t border-white/10 text-center">
         <div className="max-w-7xl mx-auto px-6">
           <p className="font-serif text-2xl mb-6">{CONFIG.name.first} {CONFIG.name.last}</p>
-          <div className="flex justify-center gap-6 text-sm text-gray-500 uppercase tracking-widest mb-8">
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-500 uppercase tracking-widest mb-8">
             {CONFIG.linkedin ? (
               <a href={CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
             ) : (
               <span className="text-gray-700 cursor-not-allowed">LinkedIn</span>
             )}
             <a href={`mailto:${CONFIG.email}`} className="hover:text-white transition-colors">Email</a>
+            <a
+              href="https://www.chess.com/member/Nektarios1194"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Chess.com
+            </a>
             {CONFIG.resumeUrl ? (
               <a href={CONFIG.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Resume</a>
             ) : (
