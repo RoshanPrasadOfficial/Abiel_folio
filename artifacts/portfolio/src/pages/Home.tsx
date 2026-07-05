@@ -761,7 +761,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="hover:text-white transition-colors underline underline-offset-2"
             >
-              Roshan Prasad
+              Roshan Kumar
             </a>
             <svg
               xmlns="http://www.w3.org/2000/svg"
