@@ -436,7 +436,7 @@ export default function Home() {
                         <div className="absolute top-0 -left-[5px] w-2 h-2 bg-white rounded-full" />
                         {edu.levels.map((level, j) => (
                           <div key={j} className="flex items-start gap-3 md:gap-4">
-                            <span className="text-xs text-gray-500 uppercase tracking-widest mt-1 min-w-[55px] md:min-w-[65px]">{level.label}</span>
+                            <span className="text-xs text-gray-500 uppercase tracking-widest mt-1 w-[110px] shrink-0">{level.label}</span>
                             <span className="text-[#C4C4C4] text-sm md:text-base">
                               {level.status}
                               {level.detail && (
